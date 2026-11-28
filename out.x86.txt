@@ -1,0 +1,444 @@
+0000000000000000 <_go>:
+0000000000000000 83EC04               sub esp, 4
+0000000000000003 C7042401000000       mov dword ptr [esp], 1
+000000000000000A E837000000           call _get_func
+000000000000000F C7042400000000       mov dword ptr [esp], 0
+0000000000000016 FFD0                 call eax
+0000000000000018 C7042402000000       mov dword ptr [esp], 2
+000000000000001F E822000000           call _get_func
+0000000000000024 C7042400000000       mov dword ptr [esp], 0
+000000000000002B FFD0                 call eax
+000000000000002D C7042403000000       mov dword ptr [esp], 3
+0000000000000034 E80D000000           call _get_func
+0000000000000039 C7042400000000       mov dword ptr [esp], 0
+0000000000000040 FFD0                 call eax
+0000000000000042 83C404               add esp, 4
+0000000000000045 C3                   ret
+
+0000000000000046 <_get_func>:
+0000000000000046 83EC04               sub esp, 4
+0000000000000049 8B442408             mov eax, dword ptr [esp+8]
+000000000000004D 890424               mov dword ptr [esp], eax
+0000000000000050 8B0C24               mov ecx, dword ptr [esp]
+0000000000000053 BA01000000           mov edx, 1
+0000000000000058 39D1                 cmp ecx, edx
+000000000000005A 7515                 jne short 0x00000071
+000000000000005C 51                   push ecx
+000000000000005D 52                   push edx
+000000000000005E E8E7000000           call _caller
+0000000000000063 B921040000           mov ecx, offset _foo
+0000000000000068 83C105               add ecx, 5
+000000000000006B 01C8                 add eax, ecx
+000000000000006D 5A                   pop edx
+000000000000006E 59                   pop ecx
+000000000000006F EB3E                 jmp short 0x000000AF
+0000000000000071 BA02000000           mov edx, 2
+0000000000000076 39D1                 cmp ecx, edx
+0000000000000078 7515                 jne short 0x0000008F
+000000000000007A 51                   push ecx
+000000000000007B 52                   push edx
+000000000000007C E8C9000000           call _caller
+0000000000000081 B946040000           mov ecx, offset _bar
+0000000000000086 83C105               add ecx, 5
+0000000000000089 01C8                 add eax, ecx
+000000000000008B 5A                   pop edx
+000000000000008C 59                   pop ecx
+000000000000008D EB20                 jmp short 0x000000AF
+000000000000008F BA03000000           mov edx, 3
+0000000000000094 39D1                 cmp ecx, edx
+0000000000000096 7515                 jne short 0x000000AD
+0000000000000098 51                   push ecx
+0000000000000099 52                   push edx
+000000000000009A E8AB000000           call _caller
+000000000000009F B96B040000           mov ecx, offset _baz
+00000000000000A4 83C105               add ecx, 5
+00000000000000A7 01C8                 add eax, ecx
+00000000000000A9 5A                   pop edx
+00000000000000AA 59                   pop ecx
+00000000000000AB EB02                 jmp short 0x000000AF
+00000000000000AD 31C0                 xor eax, eax
+00000000000000AF 83C404               add esp, 4
+00000000000000B2 C3                   ret
+
+00000000000000B3 <_resolve>:
+00000000000000B3 55                   push ebp
+00000000000000B4 89E5                 mov ebp, esp
+00000000000000B6 83EC08               sub esp, 8
+00000000000000B9 8B4508               mov eax, dword ptr [ebp+8]
+00000000000000BC 890424               mov dword ptr [esp], eax
+00000000000000BF E8ED000000           call _findModuleByHash
+00000000000000C4 8B550C               mov edx, dword ptr [ebp+0xC]
+00000000000000C7 89542404             mov dword ptr [esp+4], edx
+00000000000000CB 890424               mov dword ptr [esp], eax
+00000000000000CE E842010000           call _findFunctionByHash
+00000000000000D3 C9                   leave
+00000000000000D4 C3                   ret
+
+00000000000000D5 <_resolve_ext>:
+00000000000000D5 55                   push ebp
+00000000000000D6 89E5                 mov ebp, esp
+00000000000000D8 83EC08               sub esp, 8
+00000000000000DB 8B4508               mov eax, dword ptr [ebp+8]
+00000000000000DE 890424               mov dword ptr [esp], eax
+00000000000000E1 51                   push ecx
+00000000000000E2 52                   push edx
+00000000000000E3 68044932D3           push 0xD3324904
+00000000000000E8 685BBC4A6A           push 0x6A4ABC5B
+00000000000000ED E8C1FFFFFF           call _resolve
+00000000000000F2 83C408               add esp, 8
+00000000000000F5 5A                   pop edx
+00000000000000F6 59                   pop ecx
+00000000000000F7 FFD0                 call eax
+00000000000000F9 83EC04               sub esp, 4
+00000000000000FC 85C0                 test eax, eax
+00000000000000FE 7427                 je short 0x00000127
+0000000000000100 8B550C               mov edx, dword ptr [ebp+0xC]
+0000000000000103 89542404             mov dword ptr [esp+4], edx
+0000000000000107 890424               mov dword ptr [esp], eax
+000000000000010A 51                   push ecx
+000000000000010B 52                   push edx
+000000000000010C 68AAFC0D7C           push 0x7C0DFCAA
+0000000000000111 685BBC4A6A           push 0x6A4ABC5B
+0000000000000116 E898FFFFFF           call _resolve
+000000000000011B 83C408               add esp, 8
+000000000000011E 5A                   pop edx
+000000000000011F 59                   pop ecx
+0000000000000120 FFD0                 call eax
+0000000000000122 83EC08               sub esp, 8
+0000000000000125 C9                   leave
+0000000000000126 C3                   ret
+0000000000000127 8B4508               mov eax, dword ptr [ebp+8]
+000000000000012A 890424               mov dword ptr [esp], eax
+000000000000012D 51                   push ecx
+000000000000012E 52                   push edx
+000000000000012F 688E4E0EEC           push 0xEC0E4E8E
+0000000000000134 685BBC4A6A           push 0x6A4ABC5B
+0000000000000139 E875FFFFFF           call _resolve
+000000000000013E 83C408               add esp, 8
+0000000000000141 5A                   pop edx
+0000000000000142 59                   pop ecx
+0000000000000143 FFD0                 call eax
+0000000000000145 83EC04               sub esp, 4
+0000000000000148 EBB6                 jmp short 0x00000100
+
+000000000000014A <_caller>:
+000000000000014A 55                   push ebp
+000000000000014B 89E5                 mov ebp, esp
+000000000000014D 8B4504               mov eax, dword ptr [ebp+4]
+0000000000000150 5D                   pop ebp
+0000000000000151 C3                   ret
+
+0000000000000152 <_hash_module>:
+0000000000000152 53                   push ebx
+0000000000000153 8B4C2408             mov ecx, dword ptr [esp+8]
+0000000000000157 0FB744240C           movzx eax, word ptr [esp+0xC]
+000000000000015C 83E801               sub eax, 1
+000000000000015F 0FB7C0               movzx eax, ax
+0000000000000162 8D5C0101             lea ebx, [ecx+eax+1]
+0000000000000166 B800000000           mov eax, 0
+000000000000016B EB10                 jmp short 0x0000017D
+000000000000016D 2E8D7600             lea esi, [esi]
+0000000000000171 0FB6D2               movzx edx, dl
+0000000000000174 01D0                 add eax, edx
+0000000000000176 83C101               add ecx, 1
+0000000000000179 39D9                 cmp ecx, ebx
+000000000000017B 7414                 je short 0x00000191
+000000000000017D C1C80D               ror eax, 0xD
+0000000000000180 0FB611               movzx edx, byte ptr [ecx]
+0000000000000183 80FA60               cmp dl, 0x60
+0000000000000186 7EE9                 jle short 0x00000171
+0000000000000188 0FB6D2               movzx edx, dl
+000000000000018B 8D4410E0             lea eax, [eax+edx-0x20]
+000000000000018F EBE5                 jmp short 0x00000176
+0000000000000191 5B                   pop ebx
+0000000000000192 C3                   ret
+
+0000000000000193 <_hash_function>:
+0000000000000193 8B542404             mov edx, dword ptr [esp+4]
+0000000000000197 B800000000           mov eax, 0
+000000000000019C 2E8D7600             lea esi, [esi]
+00000000000001A0 C1C80D               ror eax, 0xD
+00000000000001A3 0FBE0A               movsx ecx, byte ptr [edx]
+00000000000001A6 01C8                 add eax, ecx
+00000000000001A8 83C201               add edx, 1
+00000000000001AB 803A00               cmp byte ptr [edx], 0
+00000000000001AE 75F0                 jne short 0x000001A0
+00000000000001B0 C3                   ret
+
+00000000000001B1 <_findModuleByHash>:
+00000000000001B1 56                   push esi
+00000000000001B2 53                   push ebx
+00000000000001B3 83EC08               sub esp, 8
+00000000000001B6 8B742414             mov esi, dword ptr [esp+0x14]
+00000000000001BA 64A130000000         mov eax, dword ptr fs:[0x30]
+00000000000001C0 8B400C               mov eax, dword ptr [eax+0xC]
+00000000000001C3 8B5814               mov ebx, dword ptr [eax+0x14]
+00000000000001C6 85DB                 test ebx, ebx
+00000000000001C8 7422                 je short 0x000001EC
+00000000000001CA 0FB74324             movzx eax, word ptr [ebx+0x24]
+00000000000001CE 89442404             mov dword ptr [esp+4], eax
+00000000000001D2 8B4328               mov eax, dword ptr [ebx+0x28]
+00000000000001D5 890424               mov dword ptr [esp], eax
+00000000000001D8 E875FFFFFF           call _hash_module
+00000000000001DD 39F0                 cmp eax, esi
+00000000000001DF 7408                 je short 0x000001E9
+00000000000001E1 8B1B                 mov ebx, dword ptr [ebx]
+00000000000001E3 85DB                 test ebx, ebx
+00000000000001E5 75E3                 jne short 0x000001CA
+00000000000001E7 EB03                 jmp short 0x000001EC
+00000000000001E9 8B5B10               mov ebx, dword ptr [ebx+0x10]
+00000000000001EC 89D8                 mov eax, ebx
+00000000000001EE 83C408               add esp, 8
+00000000000001F1 5B                   pop ebx
+00000000000001F2 5E                   pop esi
+00000000000001F3 C3                   ret
+
+00000000000001F4 <_isForwardedFunction>:
+00000000000001F4 8B4C2404             mov ecx, dword ptr [esp+4]
+00000000000001F8 8B01                 mov eax, dword ptr [ecx]
+00000000000001FA BA00000000           mov edx, 0
+00000000000001FF 39442408             cmp dword ptr [esp+8], eax
+0000000000000203 720D                 jb short 0x00000212
+0000000000000205 034104               add eax, dword ptr [ecx+4]
+0000000000000208 39442408             cmp dword ptr [esp+8], eax
+000000000000020C 0F92C2               setb dl
+000000000000020F 0FB6D2               movzx edx, dl
+0000000000000212 89D0                 mov eax, edx
+0000000000000214 C3                   ret
+
+0000000000000215 <_findFunctionByHash>:
+0000000000000215 55                   push ebp
+0000000000000216 89E5                 mov ebp, esp
+0000000000000218 57                   push edi
+0000000000000219 56                   push esi
+000000000000021A 53                   push ebx
+000000000000021B 83EC1C               sub esp, 0x1C
+000000000000021E 8B7D08               mov edi, dword ptr [ebp+8]
+0000000000000221 8D5DE8               lea ebx, [ebp-0x18]
+0000000000000224 895C2404             mov dword ptr [esp+4], ebx
+0000000000000228 893C24               mov dword ptr [esp], edi
+000000000000022B E8AC000000           call _ParseDLL
+0000000000000230 C744240400000000     mov dword ptr [esp+4], 0
+0000000000000238 891C24               mov dword ptr [esp], ebx
+000000000000023B E88C000000           call _GetDataDirectory
+0000000000000240 8945E4               mov dword ptr [ebp-0x1C], eax
+0000000000000243 89F9                 mov ecx, edi
+0000000000000245 0308                 add ecx, dword ptr [eax]
+0000000000000247 89FB                 mov ebx, edi
+0000000000000249 035920               add ebx, dword ptr [ecx+0x20]
+000000000000024C 89FA                 mov edx, edi
+000000000000024E 035124               add edx, dword ptr [ecx+0x24]
+0000000000000251 89D6                 mov esi, edx
+0000000000000253 894DE0               mov dword ptr [ebp-0x20], ecx
+0000000000000256 897D08               mov dword ptr [ebp+8], edi
+0000000000000259 8B7D08               mov edi, dword ptr [ebp+8]
+000000000000025C 033B                 add edi, dword ptr [ebx]
+000000000000025E 893C24               mov dword ptr [esp], edi
+0000000000000261 E82DFFFFFF           call _hash_function
+0000000000000266 3B450C               cmp eax, dword ptr [ebp+0xC]
+0000000000000269 7408                 je short 0x00000273
+000000000000026B 83C304               add ebx, 4
+000000000000026E 83C602               add esi, 2
+0000000000000271 EBE6                 jmp short 0x00000259
+0000000000000273 89F2                 mov edx, esi
+0000000000000275 89FE                 mov esi, edi
+0000000000000277 8B4DE0               mov ecx, dword ptr [ebp-0x20]
+000000000000027A 8B7D08               mov edi, dword ptr [ebp+8]
+000000000000027D 0FB702               movzx eax, word ptr [edx]
+0000000000000280 8D0487               lea eax, [edi+eax*4]
+0000000000000283 03411C               add eax, dword ptr [ecx+0x1C]
+0000000000000286 8B18                 mov ebx, dword ptr [eax]
+0000000000000288 895C2404             mov dword ptr [esp+4], ebx
+000000000000028C 8B45E4               mov eax, dword ptr [ebp-0x1C]
+000000000000028F 890424               mov dword ptr [esp], eax
+0000000000000292 E85DFFFFFF           call _isForwardedFunction
+0000000000000297 89C2                 mov edx, eax
+0000000000000299 8D041F               lea eax, [edi+ebx]
+000000000000029C 85D2                 test edx, edx
+000000000000029E 7508                 jne short 0x000002A8
+00000000000002A0 8D65F4               lea esp, [ebp-0xC]
+00000000000002A3 5B                   pop ebx
+00000000000002A4 5E                   pop esi
+00000000000002A5 5F                   pop edi
+00000000000002A6 5D                   pop ebp
+00000000000002A7 C3                   ret
+00000000000002A8 89742404             mov dword ptr [esp+4], esi
+00000000000002AC 893C24               mov dword ptr [esp], edi
+00000000000002AF 51                   push ecx
+00000000000002B0 52                   push edx
+00000000000002B1 68AAFC0D7C           push 0x7C0DFCAA
+00000000000002B6 685BBC4A6A           push 0x6A4ABC5B
+00000000000002BB E8F3FDFFFF           call _resolve
+00000000000002C0 83C408               add esp, 8
+00000000000002C3 5A                   pop edx
+00000000000002C4 59                   pop ecx
+00000000000002C5 FFD0                 call eax
+00000000000002C7 83EC08               sub esp, 8
+00000000000002CA EBD4                 jmp short 0x000002A0
+
+00000000000002CC <_GetDataDirectory>:
+00000000000002CC 8B442404             mov eax, dword ptr [esp+4]
+00000000000002D0 8B4008               mov eax, dword ptr [eax+8]
+00000000000002D3 8B542408             mov edx, dword ptr [esp+8]
+00000000000002D7 8D44D060             lea eax, [eax+edx*8+0x60]
+00000000000002DB C3                   ret
+
+00000000000002DC <_ParseDLL>:
+00000000000002DC 8B442404             mov eax, dword ptr [esp+4]
+00000000000002E0 8B542408             mov edx, dword ptr [esp+8]
+00000000000002E4 8902                 mov dword ptr [edx], eax
+00000000000002E6 03403C               add eax, dword ptr [eax+0x3C]
+00000000000002E9 894204               mov dword ptr [edx+4], eax
+00000000000002EC 83C018               add eax, 0x18
+00000000000002EF 894208               mov dword ptr [edx+8], eax
+00000000000002F2 C3                   ret
+
+00000000000002F3 <_dprintf>:
+00000000000002F3 55                   push ebp
+00000000000002F4 89E5                 mov ebp, esp
+00000000000002F6 8D6424E8             lea esp, [esp-0x18]
+00000000000002FA 8975FC               mov dword ptr [ebp-4], esi
+00000000000002FD 8D450C               lea eax, [ebp+0xC]
+0000000000000300 8944240C             mov dword ptr [esp+0xC], eax
+0000000000000304 8B4508               mov eax, dword ptr [ebp+8]
+0000000000000307 89442408             mov dword ptr [esp+8], eax
+000000000000030B C744240400000000     mov dword ptr [esp+4], 0
+0000000000000313 C7042400000000       mov dword ptr [esp], 0
+000000000000031A 51                   push ecx
+000000000000031B 52                   push edx
+000000000000031C 6852540000           push 0x5452
+0000000000000321 684D535643           push 0x4356534D
+0000000000000326 89E1                 mov ecx, esp
+0000000000000328 6A00                 push 0
+000000000000032A 6A66                 push 0x66
+000000000000032C 6872696E74           push 0x746E6972
+0000000000000331 6876736E70           push 0x706E7376
+0000000000000336 89E2                 mov edx, esp
+0000000000000338 52                   push edx
+0000000000000339 51                   push ecx
+000000000000033A E896FDFFFF           call _resolve_ext
+000000000000033F 83C420               add esp, 0x20
+0000000000000342 5A                   pop edx
+0000000000000343 59                   pop ecx
+0000000000000344 FFD0                 call eax
+0000000000000346 8D7001               lea esi, [eax+1]
+0000000000000349 C744240C04000000     mov dword ptr [esp+0xC], 4
+0000000000000351 C744240800300000     mov dword ptr [esp+8], 0x3000
+0000000000000359 89742404             mov dword ptr [esp+4], esi
+000000000000035D C7042400000000       mov dword ptr [esp], 0
+0000000000000364 51                   push ecx
+0000000000000365 52                   push edx
+0000000000000366 6854CAAF91           push 0x91AFCA54
+000000000000036B 685BBC4A6A           push 0x6A4ABC5B
+0000000000000370 E83EFDFFFF           call _resolve
+0000000000000375 83C408               add esp, 8
+0000000000000378 5A                   pop edx
+0000000000000379 59                   pop ecx
+000000000000037A FFD0                 call eax
+000000000000037C 83EC10               sub esp, 0x10
+000000000000037F 85C0                 test eax, eax
+0000000000000381 0F8495000000         je near ptr 0x0000041C
+0000000000000387 895DF8               mov dword ptr [ebp-8], ebx
+000000000000038A 89C3                 mov ebx, eax
+000000000000038C 8D450C               lea eax, [ebp+0xC]
+000000000000038F 8944240C             mov dword ptr [esp+0xC], eax
+0000000000000393 8B4508               mov eax, dword ptr [ebp+8]
+0000000000000396 89442408             mov dword ptr [esp+8], eax
+000000000000039A 89742404             mov dword ptr [esp+4], esi
+000000000000039E 891C24               mov dword ptr [esp], ebx
+00000000000003A1 51                   push ecx
+00000000000003A2 52                   push edx
+00000000000003A3 6852540000           push 0x5452
+00000000000003A8 684D535643           push 0x4356534D
+00000000000003AD 89E1                 mov ecx, esp
+00000000000003AF 6A00                 push 0
+00000000000003B1 6A66                 push 0x66
+00000000000003B3 6872696E74           push 0x746E6972
+00000000000003B8 6876736E70           push 0x706E7376
+00000000000003BD 89E2                 mov edx, esp
+00000000000003BF 52                   push edx
+00000000000003C0 51                   push ecx
+00000000000003C1 E80FFDFFFF           call _resolve_ext
+00000000000003C6 83C420               add esp, 0x20
+00000000000003C9 5A                   pop edx
+00000000000003CA 59                   pop ecx
+00000000000003CB FFD0                 call eax
+00000000000003CD 891C24               mov dword ptr [esp], ebx
+00000000000003D0 51                   push ecx
+00000000000003D1 52                   push edx
+00000000000003D2 68BC220D47           push 0x470D22BC
+00000000000003D7 685BBC4A6A           push 0x6A4ABC5B
+00000000000003DC E8D2FCFFFF           call _resolve
+00000000000003E1 83C408               add esp, 8
+00000000000003E4 5A                   pop edx
+00000000000003E5 59                   pop ecx
+00000000000003E6 FFD0                 call eax
+00000000000003E8 83EC04               sub esp, 4
+00000000000003EB C744240800800000     mov dword ptr [esp+8], 0x8000
+00000000000003F3 C744240400000000     mov dword ptr [esp+4], 0
+00000000000003FB 891C24               mov dword ptr [esp], ebx
+00000000000003FE 51                   push ecx
+00000000000003FF 52                   push edx
+0000000000000400 68AC330603           push 0x30633AC
+0000000000000405 685BBC4A6A           push 0x6A4ABC5B
+000000000000040A E8A4FCFFFF           call _resolve
+000000000000040F 83C408               add esp, 8
+0000000000000412 5A                   pop edx
+0000000000000413 59                   pop ecx
+0000000000000414 FFD0                 call eax
+0000000000000416 83EC0C               sub esp, 0xC
+0000000000000419 8B5DF8               mov ebx, dword ptr [ebp-8]
+000000000000041C 8B75FC               mov esi, dword ptr [ebp-4]
+000000000000041F C9                   leave
+0000000000000420 C3                   ret
+
+0000000000000421 <_foo>:
+0000000000000421 83EC04               sub esp, 4
+0000000000000424 50                   push eax
+0000000000000425 51                   push ecx
+0000000000000426 52                   push edx
+0000000000000427 E81EFDFFFF           call _caller
+000000000000042C B90C000000           mov ecx, offset .rdata+0xC
+0000000000000431 83C105               add ecx, 5
+0000000000000434 01C8                 add eax, ecx
+0000000000000436 5A                   pop edx
+0000000000000437 59                   pop ecx
+0000000000000438 89442404             mov dword ptr [esp+4], eax
+000000000000043C 58                   pop eax
+000000000000043D E8B1FEFFFF           call _dprintf
+0000000000000442 83C404               add esp, 4
+0000000000000445 C3                   ret
+
+0000000000000446 <_bar>:
+0000000000000446 83EC04               sub esp, 4
+0000000000000449 50                   push eax
+000000000000044A 51                   push ecx
+000000000000044B 52                   push edx
+000000000000044C E8F9FCFFFF           call _caller
+0000000000000451 B920000000           mov ecx, offset .rdata+0x20
+0000000000000456 83C105               add ecx, 5
+0000000000000459 01C8                 add eax, ecx
+000000000000045B 5A                   pop edx
+000000000000045C 59                   pop ecx
+000000000000045D 89442404             mov dword ptr [esp+4], eax
+0000000000000461 58                   pop eax
+0000000000000462 E88CFEFFFF           call _dprintf
+0000000000000467 83C404               add esp, 4
+000000000000046A C3                   ret
+
+000000000000046B <_baz>:
+000000000000046B 83EC04               sub esp, 4
+000000000000046E 50                   push eax
+000000000000046F 51                   push ecx
+0000000000000470 52                   push edx
+0000000000000471 E8D4FCFFFF           call _caller
+0000000000000476 B934000000           mov ecx, offset .rdata+0x34
+000000000000047B 83C105               add ecx, 5
+000000000000047E 01C8                 add eax, ecx
+0000000000000480 5A                   pop edx
+0000000000000481 59                   pop ecx
+0000000000000482 89442404             mov dword ptr [esp+4], eax
+0000000000000486 58                   pop eax
+0000000000000487 E867FEFFFF           call _dprintf
+000000000000048C 83C404               add esp, 4
+000000000000048F C3                   ret

@@ -1,0 +1,457 @@
+0000000000000000 <go>:
+0000000000000000 4883EC28             sub rsp, 0x28
+0000000000000004 B901000000           mov ecx, 1
+0000000000000009 E82F000000           call get_func
+000000000000000E B900000000           mov ecx, 0
+0000000000000013 FFD0                 call rax
+0000000000000015 B902000000           mov ecx, 2
+000000000000001A E81E000000           call get_func
+000000000000001F B900000000           mov ecx, 0
+0000000000000024 FFD0                 call rax
+0000000000000026 B903000000           mov ecx, 3
+000000000000002B E80D000000           call get_func
+0000000000000030 B900000000           mov ecx, 0
+0000000000000035 FFD0                 call rax
+0000000000000037 90                   nop
+0000000000000038 4883C428             add rsp, 0x28
+000000000000003C C3                   ret
+
+000000000000003D <get_func>:
+000000000000003D 4883EC28             sub rsp, 0x28
+0000000000000041 BA01000000           mov edx, 1
+0000000000000046 39D1                 cmp ecx, edx
+0000000000000048 7509                 jne short 0x0000000000000053
+000000000000004A 488D05A2040000       lea rax, [foo]
+0000000000000051 EB27                 jmp short 0x000000000000007A
+0000000000000053 BA02000000           mov edx, 2
+0000000000000058 39D1                 cmp ecx, edx
+000000000000005A 7509                 jne short 0x0000000000000065
+000000000000005C 488D05A6040000       lea rax, [bar]
+0000000000000063 EB15                 jmp short 0x000000000000007A
+0000000000000065 BA03000000           mov edx, 3
+000000000000006A 39D1                 cmp ecx, edx
+000000000000006C 7509                 jne short 0x0000000000000077
+000000000000006E 488D05AA040000       lea rax, [baz]
+0000000000000075 EB03                 jmp short 0x000000000000007A
+0000000000000077 4831C0               xor rax, rax
+000000000000007A 4883C428             add rsp, 0x28
+000000000000007E C3                   ret
+
+000000000000007F <resolve>:
+000000000000007F 55                   push rbp
+0000000000000080 4889E5               mov rbp, rsp
+0000000000000083 4883EC20             sub rsp, 0x20
+0000000000000087 895518               mov dword ptr [rbp+0x18], edx
+000000000000008A E84F010000           call findModuleByHash
+000000000000008F 4889C1               mov rcx, rax
+0000000000000092 8B5518               mov edx, dword ptr [rbp+0x18]
+0000000000000095 E8A8010000           call findFunctionByHash
+000000000000009A 4883C420             add rsp, 0x20
+000000000000009E 5D                   pop rbp
+000000000000009F C3                   ret
+
+00000000000000A0 <resolve_ext>:
+00000000000000A0 55                   push rbp
+00000000000000A1 4889E5               mov rbp, rsp
+00000000000000A4 4883EC20             sub rsp, 0x20
+00000000000000A8 48894D10             mov qword ptr [rbp+0x10], rcx
+00000000000000AC 48895518             mov qword ptr [rbp+0x18], rdx
+00000000000000B0 51                   push rcx
+00000000000000B1 52                   push rdx
+00000000000000B2 4150                 push r8
+00000000000000B4 4151                 push r9
+00000000000000B6 4152                 push r10
+00000000000000B8 4153                 push r11
+00000000000000BA 4883EC20             sub rsp, 0x20
+00000000000000BE B95BBC4A6A           mov ecx, 0x6A4ABC5B
+00000000000000C3 BA044932D3           mov edx, 0xD3324904
+00000000000000C8 E8B2FFFFFF           call resolve
+00000000000000CD 4883C420             add rsp, 0x20
+00000000000000D1 415B                 pop r11
+00000000000000D3 415A                 pop r10
+00000000000000D5 4159                 pop r9
+00000000000000D7 4158                 pop r8
+00000000000000D9 5A                   pop rdx
+00000000000000DA 59                   pop rcx
+00000000000000DB FFD0                 call rax
+00000000000000DD 4889C1               mov rcx, rax
+00000000000000E0 4885C0               test rax, rax
+00000000000000E3 7437                 je short 0x000000000000011C
+00000000000000E5 488B5518             mov rdx, qword ptr [rbp+0x18]
+00000000000000E9 51                   push rcx
+00000000000000EA 52                   push rdx
+00000000000000EB 4150                 push r8
+00000000000000ED 4151                 push r9
+00000000000000EF 4152                 push r10
+00000000000000F1 4153                 push r11
+00000000000000F3 4883EC20             sub rsp, 0x20
+00000000000000F7 B95BBC4A6A           mov ecx, 0x6A4ABC5B
+00000000000000FC BAAAFC0D7C           mov edx, 0x7C0DFCAA
+0000000000000101 E879FFFFFF           call resolve
+0000000000000106 4883C420             add rsp, 0x20
+000000000000010A 415B                 pop r11
+000000000000010C 415A                 pop r10
+000000000000010E 4159                 pop r9
+0000000000000110 4158                 pop r8
+0000000000000112 5A                   pop rdx
+0000000000000113 59                   pop rcx
+0000000000000114 FFD0                 call rax
+0000000000000116 4883C420             add rsp, 0x20
+000000000000011A 5D                   pop rbp
+000000000000011B C3                   ret
+000000000000011C 488B4D10             mov rcx, qword ptr [rbp+0x10]
+0000000000000120 51                   push rcx
+0000000000000121 52                   push rdx
+0000000000000122 4150                 push r8
+0000000000000124 4151                 push r9
+0000000000000126 4152                 push r10
+0000000000000128 4153                 push r11
+000000000000012A 4883EC20             sub rsp, 0x20
+000000000000012E B95BBC4A6A           mov ecx, 0x6A4ABC5B
+0000000000000133 BA8E4E0EEC           mov edx, 0xEC0E4E8E
+0000000000000138 E842FFFFFF           call resolve
+000000000000013D 4883C420             add rsp, 0x20
+0000000000000141 415B                 pop r11
+0000000000000143 415A                 pop r10
+0000000000000145 4159                 pop r9
+0000000000000147 4158                 pop r8
+0000000000000149 5A                   pop rdx
+000000000000014A 59                   pop rcx
+000000000000014B FFD0                 call rax
+000000000000014D 4889C1               mov rcx, rax
+0000000000000150 EB93                 jmp short 0x00000000000000E5
+
+0000000000000152 <hash_module>:
+0000000000000152 83EA01               sub edx, 1
+0000000000000155 0FB7D2               movzx edx, dx
+0000000000000158 4C8D541101           lea r10, [rcx+rdx+1]
+000000000000015D B800000000           mov eax, 0
+0000000000000162 0F1F4000             nop dword ptr [rax]
+0000000000000166 2E660F1F840000000000 nop word ptr [rax+rax]
+0000000000000170 2E660F1F840000000000 nop word ptr [rax+rax]
+000000000000017A 2E660F1F840000000000 nop word ptr [rax+rax]
+0000000000000184 2E660F1F840000000000 nop word ptr [rax+rax]
+000000000000018E C1C80D               ror eax, 0xD
+0000000000000191 0FB611               movzx edx, byte ptr [rcx]
+0000000000000194 440FB6C2             movzx r8d, dl
+0000000000000198 468D4C00E0           lea r9d, [rax+r8-0x20]
+000000000000019D 4401C0               add eax, r8d
+00000000000001A0 80FA61               cmp dl, 0x61
+00000000000001A3 410F4DC1             cmovge eax, r9d
+00000000000001A7 4883C101             add rcx, 1
+00000000000001AB 4C39D1               cmp rcx, r10
+00000000000001AE 75DE                 jne short 0x000000000000018E
+00000000000001B0 C3                   ret
+
+00000000000001B1 <hash_function>:
+00000000000001B1 B800000000           mov eax, 0
+00000000000001B6 6690                 xchg ax, ax
+00000000000001B8 2E660F1F840000000000 nop word ptr [rax+rax]
+00000000000001C2 2E660F1F840000000000 nop word ptr [rax+rax]
+00000000000001CC C1C80D               ror eax, 0xD
+00000000000001CF 0FBE11               movsx edx, byte ptr [rcx]
+00000000000001D2 01D0                 add eax, edx
+00000000000001D4 4883C101             add rcx, 1
+00000000000001D8 803900               cmp byte ptr [rcx], 0
+00000000000001DB 75EF                 jne short 0x00000000000001CC
+00000000000001DD C3                   ret
+
+00000000000001DE <findModuleByHash>:
+00000000000001DE 56                   push rsi
+00000000000001DF 53                   push rbx
+00000000000001E0 4883EC28             sub rsp, 0x28
+00000000000001E4 89CE                 mov esi, ecx
+00000000000001E6 65488B042560000000   mov rax, qword ptr gs:[0x60]
+00000000000001EF 488B4018             mov rax, qword ptr [rax+0x18]
+00000000000001F3 488B5820             mov rbx, qword ptr [rax+0x20]
+00000000000001F7 4885DB               test rbx, rbx
+00000000000001FA 741F                 je short 0x000000000000021B
+00000000000001FC 0FB75348             movzx edx, word ptr [rbx+0x48]
+0000000000000200 488B4B50             mov rcx, qword ptr [rbx+0x50]
+0000000000000204 E849FFFFFF           call hash_module
+0000000000000209 39F0                 cmp eax, esi
+000000000000020B 740A                 je short 0x0000000000000217
+000000000000020D 488B1B               mov rbx, qword ptr [rbx]
+0000000000000210 4885DB               test rbx, rbx
+0000000000000213 75E7                 jne short 0x00000000000001FC
+0000000000000215 EB04                 jmp short 0x000000000000021B
+0000000000000217 488B5B20             mov rbx, qword ptr [rbx+0x20]
+000000000000021B 4889D8               mov rax, rbx
+000000000000021E 4883C428             add rsp, 0x28
+0000000000000222 5B                   pop rbx
+0000000000000223 5E                   pop rsi
+0000000000000224 C3                   ret
+
+0000000000000225 <isForwardedFunction>:
+0000000000000225 8B01                 mov eax, dword ptr [rcx]
+0000000000000227 41B800000000         mov r8d, 0
+000000000000022D 39C2                 cmp edx, eax
+000000000000022F 720D                 jb short 0x000000000000023E
+0000000000000231 034104               add eax, dword ptr [rcx+4]
+0000000000000234 39C2                 cmp edx, eax
+0000000000000236 410F92C0             setb r8b
+000000000000023A 450FB6C0             movzx r8d, r8b
+000000000000023E 4489C0               mov eax, r8d
+0000000000000241 C3                   ret
+
+0000000000000242 <findFunctionByHash>:
+0000000000000242 55                   push rbp
+0000000000000243 4157                 push r15
+0000000000000245 4156                 push r14
+0000000000000247 4155                 push r13
+0000000000000249 4154                 push r12
+000000000000024B 57                   push rdi
+000000000000024C 56                   push rsi
+000000000000024D 53                   push rbx
+000000000000024E 4883EC48             sub rsp, 0x48
+0000000000000252 488D6C2440           lea rbp, [rsp+0x40]
+0000000000000257 4989CC               mov r12, rcx
+000000000000025A 4189D5               mov r13d, edx
+000000000000025D 488D5DE0             lea rbx, [rbp-0x20]
+0000000000000261 4889DA               mov rdx, rbx
+0000000000000264 E8B5000000           call ParseDLL
+0000000000000269 BA00000000           mov edx, 0
+000000000000026E 4889D9               mov rcx, rbx
+0000000000000271 E89C000000           call GetDataDirectory
+0000000000000276 4989C7               mov r15, rax
+0000000000000279 448B30               mov r14d, dword ptr [rax]
+000000000000027C 4D01E6               add r14, r12
+000000000000027F 418B7620             mov esi, dword ptr [r14+0x20]
+0000000000000283 4C01E6               add rsi, r12
+0000000000000286 418B7E24             mov edi, dword ptr [r14+0x24]
+000000000000028A 4C01E7               add rdi, r12
+000000000000028D 8B1E                 mov ebx, dword ptr [rsi]
+000000000000028F 4C01E3               add rbx, r12
+0000000000000292 4889D9               mov rcx, rbx
+0000000000000295 E817FFFFFF           call hash_function
+000000000000029A 4439E8               cmp eax, r13d
+000000000000029D 740A                 je short 0x00000000000002A9
+000000000000029F 4883C604             add rsi, 4
+00000000000002A3 4883C702             add rdi, 2
+00000000000002A7 EBE4                 jmp short 0x000000000000028D
+00000000000002A9 0FB717               movzx edx, word ptr [rdi]
+00000000000002AC 418B461C             mov eax, dword ptr [r14+0x1C]
+00000000000002B0 498D1494             lea rdx, [r12+rdx*4]
+00000000000002B4 8B3402               mov esi, dword ptr [rdx+rax]
+00000000000002B7 89F2                 mov edx, esi
+00000000000002B9 4C89F9               mov rcx, r15
+00000000000002BC E864FFFFFF           call isForwardedFunction
+00000000000002C1 89C2                 mov edx, eax
+00000000000002C3 89F0                 mov eax, esi
+00000000000002C5 4C01E0               add rax, r12
+00000000000002C8 85D2                 test edx, edx
+00000000000002CA 7511                 jne short 0x00000000000002DD
+00000000000002CC 4883C448             add rsp, 0x48
+00000000000002D0 5B                   pop rbx
+00000000000002D1 5E                   pop rsi
+00000000000002D2 5F                   pop rdi
+00000000000002D3 415C                 pop r12
+00000000000002D5 415D                 pop r13
+00000000000002D7 415E                 pop r14
+00000000000002D9 415F                 pop r15
+00000000000002DB 5D                   pop rbp
+00000000000002DC C3                   ret
+00000000000002DD 4889DA               mov rdx, rbx
+00000000000002E0 4C89E1               mov rcx, r12
+00000000000002E3 51                   push rcx
+00000000000002E4 52                   push rdx
+00000000000002E5 4150                 push r8
+00000000000002E7 4151                 push r9
+00000000000002E9 4152                 push r10
+00000000000002EB 4153                 push r11
+00000000000002ED 4883EC20             sub rsp, 0x20
+00000000000002F1 B95BBC4A6A           mov ecx, 0x6A4ABC5B
+00000000000002F6 BAAAFC0D7C           mov edx, 0x7C0DFCAA
+00000000000002FB E87FFDFFFF           call resolve
+0000000000000300 4883C420             add rsp, 0x20
+0000000000000304 415B                 pop r11
+0000000000000306 415A                 pop r10
+0000000000000308 4159                 pop r9
+000000000000030A 4158                 pop r8
+000000000000030C 5A                   pop rdx
+000000000000030D 59                   pop rcx
+000000000000030E FFD0                 call rax
+0000000000000310 EBBA                 jmp short 0x00000000000002CC
+
+0000000000000312 <GetDataDirectory>:
+0000000000000312 488B4110             mov rax, qword ptr [rcx+0x10]
+0000000000000316 89D2                 mov edx, edx
+0000000000000318 488D44D070           lea rax, [rax+rdx*8+0x70]
+000000000000031D C3                   ret
+
+000000000000031E <ParseDLL>:
+000000000000031E 48890A               mov qword ptr [rdx], rcx
+0000000000000321 4863413C             movsxd rax, dword ptr [rcx+0x3C]
+0000000000000325 4801C1               add rcx, rax
+0000000000000328 48894A08             mov qword ptr [rdx+8], rcx
+000000000000032C 4883C118             add rcx, 0x18
+0000000000000330 48894A10             mov qword ptr [rdx+0x10], rcx
+0000000000000334 C3                   ret
+
+0000000000000335 <dprintf>:
+0000000000000335 55                   push rbp
+0000000000000336 57                   push rdi
+0000000000000337 56                   push rsi
+0000000000000338 53                   push rbx
+0000000000000339 4883EC38             sub rsp, 0x38
+000000000000033D 488D6C2430           lea rbp, [rsp+0x30]
+0000000000000342 4889CF               mov rdi, rcx
+0000000000000345 48895538             mov qword ptr [rbp+0x38], rdx
+0000000000000349 4C894540             mov qword ptr [rbp+0x40], r8
+000000000000034D 4C894D48             mov qword ptr [rbp+0x48], r9
+0000000000000351 4C8D4D38             lea r9, [rbp+0x38]
+0000000000000355 4C894DF8             mov qword ptr [rbp-8], r9
+0000000000000359 4989C8               mov r8, rcx
+000000000000035C BA00000000           mov edx, 0
+0000000000000361 B900000000           mov ecx, 0
+0000000000000366 51                   push rcx
+0000000000000367 52                   push rdx
+0000000000000368 4150                 push r8
+000000000000036A 4151                 push r9
+000000000000036C 4152                 push r10
+000000000000036E 4153                 push r11
+0000000000000370 4883EC40             sub rsp, 0x40
+0000000000000374 48B84D53564352540000 mov rax, 0x54524356534D
+000000000000037E 4889442420           mov qword ptr [rsp+0x20], rax
+0000000000000383 48B876736E7072696E74 mov rax, 0x746E6972706E7376
+000000000000038D 4889442428           mov qword ptr [rsp+0x28], rax
+0000000000000392 48B86600000000000000 mov rax, 0x66
+000000000000039C 4889442430           mov qword ptr [rsp+0x30], rax
+00000000000003A1 488D4C2420           lea rcx, [rsp+0x20]
+00000000000003A6 488D542428           lea rdx, [rsp+0x28]
+00000000000003AB E8F0FCFFFF           call resolve_ext
+00000000000003B0 4883C440             add rsp, 0x40
+00000000000003B4 415B                 pop r11
+00000000000003B6 415A                 pop r10
+00000000000003B8 4159                 pop r9
+00000000000003BA 4158                 pop r8
+00000000000003BC 5A                   pop rdx
+00000000000003BD 59                   pop rcx
+00000000000003BE FFD0                 call rax
+00000000000003C0 8D5801               lea ebx, [rax+1]
+00000000000003C3 4863DB               movsxd rbx, ebx
+00000000000003C6 41B904000000         mov r9d, 4
+00000000000003CC 41B800300000         mov r8d, 0x3000
+00000000000003D2 4889DA               mov rdx, rbx
+00000000000003D5 B900000000           mov ecx, 0
+00000000000003DA 51                   push rcx
+00000000000003DB 52                   push rdx
+00000000000003DC 4150                 push r8
+00000000000003DE 4151                 push r9
+00000000000003E0 4152                 push r10
+00000000000003E2 4153                 push r11
+00000000000003E4 4883EC20             sub rsp, 0x20
+00000000000003E8 B95BBC4A6A           mov ecx, 0x6A4ABC5B
+00000000000003ED BA54CAAF91           mov edx, 0x91AFCA54
+00000000000003F2 E888FCFFFF           call resolve
+00000000000003F7 4883C420             add rsp, 0x20
+00000000000003FB 415B                 pop r11
+00000000000003FD 415A                 pop r10
+00000000000003FF 4159                 pop r9
+0000000000000401 4158                 pop r8
+0000000000000403 5A                   pop rdx
+0000000000000404 59                   pop rcx
+0000000000000405 FFD0                 call rax
+0000000000000407 4889C6               mov rsi, rax
+000000000000040A 4885C0               test rax, rax
+000000000000040D 0F84D7000000         je near ptr 0x00000000000004EA
+0000000000000413 4C8D4D38             lea r9, [rbp+0x38]
+0000000000000417 4C894DF8             mov qword ptr [rbp-8], r9
+000000000000041B 4989F8               mov r8, rdi
+000000000000041E 4889DA               mov rdx, rbx
+0000000000000421 4889C1               mov rcx, rax
+0000000000000424 51                   push rcx
+0000000000000425 52                   push rdx
+0000000000000426 4150                 push r8
+0000000000000428 4151                 push r9
+000000000000042A 4152                 push r10
+000000000000042C 4153                 push r11
+000000000000042E 4883EC40             sub rsp, 0x40
+0000000000000432 48B84D53564352540000 mov rax, 0x54524356534D
+000000000000043C 4889442420           mov qword ptr [rsp+0x20], rax
+0000000000000441 48B876736E7072696E74 mov rax, 0x746E6972706E7376
+000000000000044B 4889442428           mov qword ptr [rsp+0x28], rax
+0000000000000450 48B86600000000000000 mov rax, 0x66
+000000000000045A 4889442430           mov qword ptr [rsp+0x30], rax
+000000000000045F 488D4C2420           lea rcx, [rsp+0x20]
+0000000000000464 488D542428           lea rdx, [rsp+0x28]
+0000000000000469 E832FCFFFF           call resolve_ext
+000000000000046E 4883C440             add rsp, 0x40
+0000000000000472 415B                 pop r11
+0000000000000474 415A                 pop r10
+0000000000000476 4159                 pop r9
+0000000000000478 4158                 pop r8
+000000000000047A 5A                   pop rdx
+000000000000047B 59                   pop rcx
+000000000000047C FFD0                 call rax
+000000000000047E 4889F1               mov rcx, rsi
+0000000000000481 51                   push rcx
+0000000000000482 52                   push rdx
+0000000000000483 4150                 push r8
+0000000000000485 4151                 push r9
+0000000000000487 4152                 push r10
+0000000000000489 4153                 push r11
+000000000000048B 4883EC20             sub rsp, 0x20
+000000000000048F B95BBC4A6A           mov ecx, 0x6A4ABC5B
+0000000000000494 BABC220D47           mov edx, 0x470D22BC
+0000000000000499 E8E1FBFFFF           call resolve
+000000000000049E 4883C420             add rsp, 0x20
+00000000000004A2 415B                 pop r11
+00000000000004A4 415A                 pop r10
+00000000000004A6 4159                 pop r9
+00000000000004A8 4158                 pop r8
+00000000000004AA 5A                   pop rdx
+00000000000004AB 59                   pop rcx
+00000000000004AC FFD0                 call rax
+00000000000004AE 41B800800000         mov r8d, 0x8000
+00000000000004B4 BA00000000           mov edx, 0
+00000000000004B9 4889F1               mov rcx, rsi
+00000000000004BC 51                   push rcx
+00000000000004BD 52                   push rdx
+00000000000004BE 4150                 push r8
+00000000000004C0 4151                 push r9
+00000000000004C2 4152                 push r10
+00000000000004C4 4153                 push r11
+00000000000004C6 4883EC20             sub rsp, 0x20
+00000000000004CA B95BBC4A6A           mov ecx, 0x6A4ABC5B
+00000000000004CF BAAC330603           mov edx, 0x30633AC
+00000000000004D4 E8A6FBFFFF           call resolve
+00000000000004D9 4883C420             add rsp, 0x20
+00000000000004DD 415B                 pop r11
+00000000000004DF 415A                 pop r10
+00000000000004E1 4159                 pop r9
+00000000000004E3 4158                 pop r8
+00000000000004E5 5A                   pop rdx
+00000000000004E6 59                   pop rcx
+00000000000004E7 FFD0                 call rax
+00000000000004E9 90                   nop
+00000000000004EA 4883C438             add rsp, 0x38
+00000000000004EE 5B                   pop rbx
+00000000000004EF 5E                   pop rsi
+00000000000004F0 5F                   pop rdi
+00000000000004F1 5D                   pop rbp
+00000000000004F2 C3                   ret
+
+00000000000004F3 <foo>:
+00000000000004F3 4883EC28             sub rsp, 0x28
+00000000000004F7 488D0D10000000       lea rcx, [.rdata+0x10]
+00000000000004FE E832FEFFFF           call dprintf
+0000000000000503 90                   nop
+0000000000000504 4883C428             add rsp, 0x28
+0000000000000508 C3                   ret
+
+0000000000000509 <bar>:
+0000000000000509 4883EC28             sub rsp, 0x28
+000000000000050D 488D0D30000000       lea rcx, [.rdata+0x30]
+0000000000000514 E81CFEFFFF           call dprintf
+0000000000000519 90                   nop
+000000000000051A 4883C428             add rsp, 0x28
+000000000000051E C3                   ret
+
+000000000000051F <baz>:
+000000000000051F 4883EC28             sub rsp, 0x28
+0000000000000523 488D0D50000000       lea rcx, [.rdata+0x50]
+000000000000052A E806FEFFFF           call dprintf
+000000000000052F 90                   nop
+0000000000000530 4883C428             add rsp, 0x28
+0000000000000534 C3                   ret
